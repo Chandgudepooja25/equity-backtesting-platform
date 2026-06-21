@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --border: 226 232 240;
+    --border-subtle: 241 245 249;
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+    --primary: 37 99 235;
+    --primary-hover: 29 78 216;
+    --primary-foreground: 255 255 255;
+    --accent: 6 182 212;
+    --success: 16 185 129;
+    --danger: 239 68 68;
+    --warning: 245 158 11;
+    --ring: 37 99 235;
+    --sidebar: 255 255 255;
+    --sidebar-border: 226 232 240;
+    --chart-grid: 226 232 240;
+    --chart-axis: 148 163 184;
+    --glow: 37 99 235;
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 8 12 20;
+    --foreground: 241 245 249;
+    --card: 15 23 42;
+    --card-foreground: 241 245 249;
+    --border: 30 41 59;
+    --border-subtle: 20 28 45;
+    --muted: 20 28 45;
+    --muted-foreground: 148 163 184;
+    --primary: 59 130 246;
+    --primary-hover: 96 165 250;
+    --primary-foreground: 255 255 255;
+    --accent: 34 211 238;
+    --success: 52 211 153;
+    --danger: 248 113 113;
+    --warning: 251 191 36;
+    --ring: 59 130 246;
+    --sidebar: 11 17 32;
+    --sidebar-border: 30 41 59;
+    --chart-grid: 30 41 59;
+    --chart-axis: 100 116 139;
+    --glow: 59 130 246;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-card text-card-foreground shadow-card
+           transition-all duration-300 ease-out;
+  }
+
+  .card-interactive {
+    @apply card hover:border-primary/30 hover:shadow-card-hover;
+  }
+
+  .card-glow {
+    @apply card relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm text-foreground
+           shadow-sm outline-none transition-all duration-200
+           placeholder:text-muted-foreground/60
+           focus:border-primary/50 focus:ring-2 focus:ring-primary/20
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold tracking-tight text-foreground;
+  }
+
+  .section-subtitle {
+    @apply text-xs text-muted-foreground;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5
+           text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25
+           transition-all duration-200
+           hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/30
+           active:scale-[0.98]
+           disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border
+           bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-sm
+           transition-all duration-200
+           hover:border-primary/30 hover:bg-muted hover:shadow-md
+           active:scale-[0.98]
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-1.5 text-sm
+           font-medium text-muted-foreground transition-all duration-200
+           hover:bg-muted hover:text-foreground;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold
+           uppercase tracking-wide;
+  }
+
+  .badge-success {
+    @apply badge bg-success/10 text-success;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger/10 text-danger;
+  }
+
+  .table-modern thead tr {
+    @apply border-b border-border;
+  }
+
+  .table-modern th {
+    @apply pb-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+
+  .table-modern tbody tr {
+    @apply border-t border-border-subtle transition-colors duration-150;
+  }
+
+  .table-modern td {
+    @apply py-3;
+  }
+
+  .table-row-hover {
+    @apply hover:bg-muted/50;
+  }
+
+  .metric-value-pos {
+    @apply text-success;
+  }
+
+  .metric-value-neg {
+    @apply text-danger;
+  }
+
+  .metric-value-neutral {
+    @apply text-foreground;
+  }
+
+  .checkbox-modern {
+    @apply h-4 w-4 rounded border-border bg-card text-primary
+           transition-colors duration-200
+           focus:ring-2 focus:ring-primary/20 focus:ring-offset-0;
+  }
+
+  .divider {
+    @apply border-border-subtle;
+  }
+
+  .glass-panel {
+    @apply border border-border/60 bg-card/80 backdrop-blur-xl;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(rgb(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bg-radial-glow {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgb(var(--glow) / 0.12),
+      transparent
+    );
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted-foreground) / 0.4);
+}

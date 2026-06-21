@@ -1,0 +1,19 @@
+# --- Web framework ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# --- Database ---
+SQLAlchemy>=2.0.30
+PyMySQL>=1.1.0          # pure-python MySQL driver (works great with XAMPP)
+
+# --- Data / numerical ---
+pandas>=2.2.0
+numpy>=1.26.0
+yfinance>=0.2.40        # Yahoo Finance market + fundamentals data
+
+# --- Config & validation ---
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+
+# --- Excel / CSV export ---
+openpyxl>=3.1.2

@@ -1,0 +1,116 @@
+# =============================================================================
+# Environment & secrets (never commit)
+# =============================================================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+backend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# =============================================================================
+# Python
+# =============================================================================
+backend/.venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+backend/lib/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =============================================================================
+# Node.js / React / Next.js
+# =============================================================================
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/.swc/
+
+# Build / cache
+*.tsbuildinfo
+frontend/tsconfig.tsbuildinfo
+.next/
+out/
+dist/
+.cache/
+.parcel-cache/
+
+# =============================================================================
+# Logs & runtime
+# =============================================================================
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# =============================================================================
+# OS & editors
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# =============================================================================
+# Misc
+# =============================================================================
+*.pem
+*.key
+*.crt
+.vercel
+.turbo
